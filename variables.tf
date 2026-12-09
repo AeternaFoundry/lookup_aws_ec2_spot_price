@@ -8,6 +8,8 @@ Optional:
     - filter (block):
         - name (required)
         - values (required)
+    - timeouts (block):
+        - read (optional)
 EOT
 
   type = map(object({
@@ -18,6 +20,9 @@ EOT
       name   = string
       values = set(string)
     })))
+    timeouts = optional(object({
+      read = optional(string)
+    }))
   }))
   # Note: 1 additional provider-side validator is enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
